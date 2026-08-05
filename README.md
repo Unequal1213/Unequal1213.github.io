@@ -2,7 +2,7 @@
 
 Профессиональное портфолио о backend-разработке, автоматизации процессов и AI-решениях для бизнеса. Сайт показывает подход к проектированию и два проверяемых публичных кейса без вымышленных результатов и закрытых клиентских данных.
 
-**Статус:** Phase 1 — foundation and first visual implementation.
+**Статус:** Phase 2A — release candidate hardening.
 
 Будущий основной URL: <https://unequal1213.github.io>
 
@@ -14,13 +14,16 @@
 - MDX для подробного описания кейсов;
 - локальные variable fonts Manrope и JetBrains Mono;
 - ESLint, Prettier, Astro Check;
-- GitHub Actions для непрерывной проверки.
+- GitHub Actions для статических и Chromium browser-проверок;
+- Playwright и axe-core для release QA.
 
 В проекте нет клиентских UI-фреймворков, анимационных библиотек, аналитики и внешних шрифтовых CDN.
 
 ## Локальный запуск
 
-Требуется Node.js `>=22.12.0 <27` и npm 11.
+Release/CI runtime — Node.js 24 LTS. Локальная разработка поддерживается на совместимых Node.js
+24–26; перед релизом обязательна проверка на Node.js 24. Файлы `.nvmrc` и `.node-version`
+фиксируют release baseline без автоматической установки runtime.
 
 ```bash
 npm ci
@@ -34,6 +37,12 @@ npm run build
 npm run preview
 ```
 
+Для первого browser-запуска установите только Chromium:
+
+```bash
+npx playwright install chromium
+```
+
 ## Команды качества
 
 ```bash
@@ -42,9 +51,18 @@ npm run format:check
 npm run check
 npm run build
 npm run validate
+npm run test:e2e
+npm run test:a11y
+npm run release:check
 ```
 
 `npm run validate` последовательно выполняет lint, проверку форматирования, Astro Check и production build.
+`npm run release:check` добавляет Chromium E2E и axe-проверки против production preview.
+
+Browser tests находятся в `tests/e2e/` и проверяют страницы, навигацию, контакты, responsive
+layout, reduced motion, assets, metadata и accessibility. Автоматический axe scan выявляет
+только машинно проверяемую часть проблем и не гарантирует полное соответствие WCAG; перед
+публикацией также требуется ручная проверка клавиатуры, чтения контента и визуального порядка.
 
 ## Структура
 
@@ -63,7 +81,22 @@ src/
   styles/           # токены и глобальная дизайн-система
 public/
   images/cases/     # утверждённые публичные case assets
+  images/og/        # social preview
+scripts/
+  generate-og.mjs   # воспроизводимая генерация OG PNG
+tests/e2e/          # Chromium Playwright и axe release checks
 ```
+
+## Social preview
+
+Open Graph image воспроизводимо создаётся локально без внешних API и CDN:
+
+```bash
+npm run generate:og
+```
+
+Скрипт использует `sharp`, не запускается автоматически при установке и не меняет изображение во
+время обычной разработки.
 
 ## Content workflow
 
@@ -74,21 +107,17 @@ public/
 3. Добавлять только подтверждённые публичные ссылки и разрешённые изображения.
 4. Выполнить `npm run validate`.
 
-## Ограничения Phase 1
+## Ограничения Phase 2A
 
 - deployment workflow намеренно отсутствует;
 - контактная форма и серверная обработка не реализованы;
-- из контактов опубликован только GitHub;
 - аналитика и внешние trackers не подключены;
-- Open Graph image пока не добавлен;
-- публичный URL станет доступен только после отдельной фазы deployment.
+- browser gate покрывает Chromium, но не заявляет проверку всех браузеров;
+- сайт ещё не опубликован в рамках этой фазы.
 
 ## Planned phases
 
-1. Визуальный review и корректировки контента.
-2. Lighthouse и расширенный accessibility audit.
-3. Социальное preview-изображение и дополнительные подтверждённые контакты.
-4. Отдельный GitHub Pages deployment workflow и запуск.
+Следующий этап — Phase 2B: отдельная GitHub Pages publication после финального ручного review.
 
 ## Security
 

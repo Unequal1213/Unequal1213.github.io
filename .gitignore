@@ -9,3 +9,6 @@ node_modules/
 !.env.example
 coverage/
 .vercel/
+playwright-report/
+test-results/
+blob-report/

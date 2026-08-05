@@ -70,5 +70,12 @@ export const siteConfig = {
   url: 'https://unequal1213.github.io',
   locale: 'ru_RU',
   github: 'https://github.com/Unequal1213',
+  ogImage: {
+    path: '/images/og/portfolio-cover.png',
+    width: 1200,
+    height: 630,
+    type: 'image/png',
+    alt: 'Портфолио Andy Golovin: backend, автоматизация и AI-решения для бизнеса',
+  },
   contacts,
 } as const;
