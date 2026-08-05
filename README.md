@@ -2,9 +2,11 @@
 
 Профессиональное портфолио о backend-разработке, автоматизации процессов и AI-решениях для бизнеса. Сайт показывает подход к проектированию и два проверяемых публичных кейса без вымышленных результатов и закрытых клиентских данных.
 
-**Статус:** Phase 2B — GitHub Pages publication configured.
+**Статус:** Phase 2B — published.
 
-Production target: <https://unequal1213.github.io/>
+## Live site
+
+[Open the published portfolio](https://unequal1213.github.io/)
 
 ## Стек
 
@@ -114,18 +116,12 @@ npm run generate:og
 3. Добавлять только подтверждённые публичные ссылки и разрешённые изображения.
 4. Выполнить `npm run validate`.
 
-## Ограничения Phase 2B
+## Ограничения
 
-- успешная публикация подтверждается только после прохождения GitHub Actions и live-проверки;
 - контактная форма и серверная обработка не реализованы;
 - аналитика и внешние trackers не подключены;
 - browser gate покрывает Chromium, но не заявляет проверку всех браузеров;
 - custom domain не настроен.
-
-## Post-publication
-
-После подтверждённого deployment статус можно обновить отдельной документационной правкой на
-`Phase 2B — published` без изменения publication commit.
 
 ## Security
 
