@@ -1,6 +1,6 @@
 ---
 import SectionIntro from '../common/SectionIntro.astro';
-import { technologyGroups } from '../../data/technologies';
+import { technologyCategories } from '../../data/technologies';
 ---
 
 <section class="section technologies" aria-labelledby="technologies-title">
@@ -13,19 +13,41 @@ import { technologyGroups } from '../../data/technologies';
     />
     <div class="technologies__grid">
       {
-        technologyGroups.map((group, index) => (
-          <article data-reveal>
-            <div>
-              <>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <h3>{group.name}</h3>
-              </>
+        technologyCategories.map((category) => (
+          <article data-technology-category={category.id} data-reveal>
+            <div class="technology-category__header">
+              <span>{category.index}</span>
+              <h3>{category.title}</h3>
             </div>
-            <ul>
-              {group.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+            <div class="technology-category__body">
+              <div
+                class:list={{
+                  'technology-category__groups': true,
+                  'has-multiple-groups': category.groups.length > 1,
+                }}
+              >
+                {category.groups.map((group) => (
+                  <div
+                    class="technology-group"
+                    data-technology-group={group.label ?? category.title}
+                    role={group.label ? 'group' : undefined}
+                    aria-label={group.label}
+                  >
+                    {group.label && <p class="technology-group__label">{group.label}</p>}
+                    <ul
+                      aria-label={
+                        group.label ? `${category.title}: ${group.label}` : category.title
+                      }
+                    >
+                      {group.items.map((item) => (
+                        <li data-technology-item>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              {category.note && <p class="technology-category__note">{category.note}</p>}
+            </div>
           </article>
         ))
       }
