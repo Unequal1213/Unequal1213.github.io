@@ -1,18 +1,46 @@
 ---
 import { siteConfig } from '../../config/site';
+
+const contacts = [...siteConfig.contacts].sort((first, second) => first.order - second.order);
 ---
 
 <footer class="site-footer">
   <div class="container site-footer__inner">
-    <div>
+    <div class="site-footer__brand">
       <a class="brand brand--footer" href="/">
         <span class="brand__mark" aria-hidden="true">AG</span>
         <span class="brand__name">{siteConfig.name}</span>
       </a>
       <p>Backend · Automation · AI</p>
     </div>
+    <nav class="site-footer__contacts" aria-label="Контакты">
+      <p>Связаться</p>
+      <ul>
+        {
+          contacts.map((contact) => (
+            <li>
+              <a
+                href={contact.href}
+                target={contact.external ? '_blank' : undefined}
+                rel={contact.external ? 'noopener noreferrer' : undefined}
+                aria-label={
+                  contact.external
+                    ? `${contact.label}: открыть внешний ресурс`
+                    : 'Написать по электронной почте'
+                }
+              >
+                {contact.label}
+                {contact.external && <span aria-hidden="true">↗</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
     <div class="site-footer__meta">
-      <a href={siteConfig.contacts.github} rel="me external">GitHub</a>
+      <a href={siteConfig.github} target="_blank" rel="me noopener noreferrer">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
       <a href="#top">Наверх ↑</a>
       <span>© 2026 Андрей Головин</span>
     </div>

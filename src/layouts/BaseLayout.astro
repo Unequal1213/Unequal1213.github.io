@@ -21,13 +21,19 @@ const {
 } = Astro.props;
 const pageTitle = title === siteConfig.title ? title : `${title} — ${siteConfig.name}`;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteConfig.url).toString();
+const publicProfiles = [
+  siteConfig.github,
+  ...siteConfig.contacts
+    .filter((contact) => contact.id === 'kwork' || contact.id === 'yandex-services')
+    .map((contact) => contact.href),
+];
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: siteConfig.legalName,
     url: siteConfig.url,
-    sameAs: [siteConfig.contacts.github],
+    sameAs: publicProfiles,
     knowsAbout: ['Backend development', 'Business process automation', 'AI integrations'],
   },
   {

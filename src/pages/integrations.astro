@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { siteConfig } from '../config/site';
 import {
   getIntegrationsByCategory,
   integrationAccessLabels,
@@ -240,7 +239,7 @@ const description =
     </div>
   </section>
 
-  <section class="section integrations-cta" id="contacts" aria-labelledby="integrations-cta-title">
+  <section class="section integrations-cta" aria-labelledby="integrations-cta-title">
     <div class="container">
       <div class="integrations-cta__panel" data-reveal>
         <div>
@@ -252,8 +251,8 @@ const description =
             Опишите платформы, направление обмена и ожидаемый результат. Я начну с проверки API и
             предложу следующий технический шаг.
           </p>
-          <a class="button button--light" href={siteConfig.contacts.github} rel="me external">
-            Открыть GitHub <span aria-hidden="true">↗</span>
+          <a class="button button--light" href="/#contacts">
+            Выбрать канал связи <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>

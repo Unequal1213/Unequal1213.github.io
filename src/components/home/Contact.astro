@@ -1,22 +1,24 @@
 ---
 import { siteConfig } from '../../config/site';
+import ContactChannels from '../common/ContactChannels.astro';
 ---
 
 <section class="section contact" id="contacts" aria-labelledby="contact-title">
   <div class="container">
     <div class="contact__panel" data-reveal>
-      <p class="eyebrow">Следующий шаг</p>
-      <h2 id="contact-title">Есть задача, которую хочется автоматизировать?</h2>
-      <p>
-        Опишите текущий процесс, ограничения и желаемый результат. Я помогу определить подходящий
-        формат решения и следующий шаг.
-      </p>
-      <a class="button button--light" href={siteConfig.contacts.github} rel="me external">
-        Открыть GitHub <span aria-hidden="true">↗</span>
-      </a>
-      <div class="contact__meta" aria-label="Контактная информация">
-        <span>Доступный канал</span><strong>GitHub · @Unequal1213</strong>
+      <div class="contact__copy">
+        <p class="eyebrow">Связаться</p>
+        <h2 id="contact-title">Есть задача, которую хочется автоматизировать?</h2>
+        <p class="contact__lead">
+          Опишите текущий процесс, ограничения и желаемый результат. Я изучу задачу и предложу
+          подходящий формат реализации.
+        </p>
+        <p class="contact__guidance">
+          Для быстрого обсуждения можно написать в Telegram. Техническое задание, таблицы и
+          дополнительные материалы удобно отправить по электронной почте.
+        </p>
       </div>
+      <ContactChannels contacts={siteConfig.contacts} />
     </div>
   </div>
 </section>
