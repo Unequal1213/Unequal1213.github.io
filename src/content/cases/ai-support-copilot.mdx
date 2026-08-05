@@ -1,0 +1,45 @@
+---
+title: AI Support Copilot
+slug: ai-support-copilot
+eyebrow: AI-сервис для поддержки
+summary: API-сервис, который классифицирует обращения, определяет приоритет, создаёт краткое резюме и предлагает черновик ответа.
+problem: Свободный текст обращения нужно преобразовать в полезный и проверяемый результат, не отдавая модели полный контроль над процессом.
+solution: Provider-based пайплайн с нормализацией, PII masking, strict structured output, локальной Pydantic-валидацией и прозрачным fallback.
+result: Воспроизводимый API-процесс с явными границами, проверяемой схемой ответа и audit metadata по provider, model и fallback.
+year: 2026
+status: Публичный репозиторий
+featured: true
+order: 2
+technologies:
+  - FastAPI
+  - PostgreSQL
+  - Pydantic
+  - Groq Responses API
+  - Docker
+capabilities:
+  - Provider-based архитектура и deterministic offline provider
+  - PII masking до provider boundary
+  - Разделение developer instructions и недоверенного текста обращения
+  - Strict structured output и локальная Pydantic-валидация
+  - Ограниченные retries и repairs с transparent fallback
+  - Audit metadata для provider, model и fallback
+evidence:
+  - 141 automated tests в AI Support Copilot
+  - Воспроизводимые preflight и deterministic rehearsal
+  - Один controlled real-provider request на синтетических данных
+repositoryUrl: https://github.com/Unequal1213/ai-ticket-assistant-api
+theme: copilot
+confidentialityNote: Controlled smoke выполнялся только на синтетических данных; отправка реальных клиентских данных провайдеру не заявляется.
+---
+
+## Модель — один из компонентов, а не вся система
+
+Входное обращение нормализуется, после чего известные категории PII маскируются до границы провайдера. Developer instructions отделены от недоверенного текста обращения, tools не используются, а запрос отправляется с `store=false`.
+
+## Ответ должен пройти локальную проверку
+
+Провайдер возвращает strict structured output. Результат затем проверяется локальной Pydantic-схемой. Repairs и retries ограничены бюджетом: при исчерпании попыток система явно переключается на deterministic fallback, а не маскирует сбой.
+
+## Controlled smoke без расширенных обещаний
+
+Интеграция с OpenAI-compatible Groq Responses API проверена одним контролируемым запросом с моделью `openai/gpt-oss-20b`. В smoke использовались только синтетические данные. Это подтверждает путь интеграции, но не является заявлением о нагрузочном тестировании, SLA или абсолютной защите от всех классов атак.

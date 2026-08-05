@@ -1,0 +1,33 @@
+---
+import ArchitectureFlow from '../common/ArchitectureFlow.astro';
+import { siteConfig } from '../../config/site';
+---
+
+<section class="hero section" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <div class="hero__status" data-reveal>
+        <span aria-hidden="true"></span>
+        Открыт к новым проектам
+      </div>
+      <p class="eyebrow" data-reveal>Backend · Automation · AI</p>
+      <h1 id="hero-title" data-reveal>
+        Разрабатываю backend-системы, автоматизацию и <em>AI-инструменты</em> для бизнеса
+      </h1>
+      <p class="hero__lead" data-reveal>
+        Проектирую API, внутренние сервисы и интеграции, которые помогают обрабатывать данные,
+        заявки и обращения без лишней ручной работы.
+      </p>
+      <div class="hero__actions" data-reveal>
+        <a class="button" href="#cases">Смотреть кейсы <span aria-hidden="true">↘</span></a>
+        <a class="text-link" href={siteConfig.contacts.github} rel="me external">
+          Открыть GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero__visual" data-reveal>
+      <ArchitectureFlow />
+      <p class="hero__visual-note"><span>01</span> Система остаётся наблюдаемой на каждом шаге</p>
+    </div>
+  </div>
+</section>

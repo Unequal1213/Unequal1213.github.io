@@ -1,0 +1,26 @@
+---
+import SectionIntro from '../common/SectionIntro.astro';
+import { processSteps } from '../../data/process';
+---
+
+<section class="section process" aria-labelledby="process-title">
+  <div class="container">
+    <SectionIntro
+      id="process-title"
+      eyebrow="Процесс"
+      title="От исходной задачи до наблюдаемого запуска"
+      description="Каждый этап заканчивается понятным результатом, на который можно опереться в следующем решении."
+    />
+    <ol class="process__steps">
+      {
+        processSteps.map((step) => (
+          <li data-reveal>
+            <span>{step.number}</span>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

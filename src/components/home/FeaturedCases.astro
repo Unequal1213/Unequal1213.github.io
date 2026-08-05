@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SectionIntro from '../common/SectionIntro.astro';
+import CasePreview from '../cases/CasePreview.astro';
+
+interface Props {
+  cases: CollectionEntry<'cases'>[];
+}
+
+const { cases } = Astro.props;
+---
+
+<section class="section featured-cases" id="cases" aria-labelledby="cases-title">
+  <div class="container">
+    <SectionIntro
+      id="cases-title"
+      eyebrow="Избранные кейсы"
+      title="Системы, в которых можно увидеть ход операции"
+      description="Без придуманных процентов и громких обещаний: задача, инженерное решение и проверяемые артефакты."
+    />
+    <div class="featured-cases__list">
+      {cases.map((entry) => <CasePreview entry={entry} />)}
+    </div>
+  </div>
+</section>

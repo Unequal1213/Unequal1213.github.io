@@ -1,0 +1,37 @@
+---
+import SectionIntro from '../common/SectionIntro.astro';
+import { services } from '../../data/services';
+---
+
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <SectionIntro
+      id="services-title"
+      eyebrow="Услуги"
+      title="Решения вокруг процесса, а не списка технологий"
+      description="Сначала определяю, что должно измениться в работе бизнеса. Затем подбираю архитектуру и инструменты под эту задачу."
+    />
+    <div class="services__list">
+      {
+        services.map((service) => (
+          <article class="service-row" data-reveal>
+            <span class="service-row__number">{service.number}</span>
+            <div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+            </div>
+            <ul>
+              {service.outcomes.map((outcome) => (
+                <li>{outcome}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <p class="services__pricing" data-reveal>
+      Стоимость зависит от объёма, интеграций и требований к надёжности. Небольшие задачи — от 1 000
+      ₽ в час, проекты оцениваются после разбора требований.
+    </p>
+  </div>
+</section>

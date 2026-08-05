@@ -1,0 +1,35 @@
+---
+interface Props {
+  variant?: 'hero' | 'copilot';
+}
+
+const { variant = 'hero' } = Astro.props;
+const steps =
+  variant === 'copilot'
+    ? ['Ticket', 'normalization', 'PII masking', 'LLM provider', 'strict schema', 'audit metadata']
+    : ['Input', 'Validate', 'Queue', 'AI / API', 'Audit'];
+---
+
+<div
+  class:list={['architecture-flow', `architecture-flow--${variant}`]}
+  aria-label={steps.join(', ')}
+>
+  <div class="architecture-flow__topline">
+    <span>{variant === 'copilot' ? 'analysis.pipeline' : 'system.pipeline'}</span>
+    <span class="architecture-flow__state"><i></i> observable</span>
+  </div>
+  <ol>
+    {
+      steps.map((step, index) => (
+        <li>
+          <span class="architecture-flow__index">{String(index + 1).padStart(2, '0')}</span>
+          <span>{step}</span>
+          {index < steps.length - 1 && (
+            <i class="architecture-flow__connector" aria-hidden="true" />
+          )}
+        </li>
+      ))
+    }
+  </ol>
+  <div class="architecture-flow__signal" aria-hidden="true"><span></span></div>
+</div>

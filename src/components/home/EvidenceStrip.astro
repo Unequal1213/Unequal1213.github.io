@@ -1,0 +1,22 @@
+---
+const evidence = [
+  { label: 'FastAPI + PostgreSQL', note: 'backend foundation' },
+  { label: 'Docker + GitHub Actions', note: 'repeatable delivery' },
+  { label: 'Реальная LLM-интеграция', note: 'controlled provider smoke' },
+  { label: 'Тестируемая архитектура', note: '141 тест · AI Support Copilot' },
+];
+---
+
+<section class="evidence-strip" aria-label="Подтверждённые компетенции">
+  <div class="container evidence-strip__grid" data-reveal>
+    {
+      evidence.map((item, index) => (
+        <div class="evidence-item">
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <strong>{item.label}</strong>
+          <small>{item.note}</small>
+        </div>
+      ))
+    }
+  </div>
+</section>

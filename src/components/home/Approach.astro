@@ -1,0 +1,33 @@
+---
+import SectionIntro from '../common/SectionIntro.astro';
+import { principles } from '../../data/approach';
+---
+
+<section class="section approach" id="approach" aria-labelledby="approach-title">
+  <div class="container approach__layout">
+    <div class="approach__intro">
+      <SectionIntro
+        id="approach-title"
+        eyebrow="Инженерный подход"
+        title="Надёжность — это свойства процесса"
+        description="Архитектура должна объяснять не только успешный сценарий, но и то, что произойдёт при ошибке, повторе или недоступности внешней системы."
+      />
+      <div class="approach__marker" aria-hidden="true"><span>AG</span><i></i></div>
+    </div>
+    <ol class="principles">
+      {
+        principles.map((principle, index) => (
+          <li data-reveal>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <>
+                <h3>{principle.title}</h3>
+                <p>{principle.description}</p>
+              </>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

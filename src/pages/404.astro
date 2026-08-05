@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Страница не найдена"
+  description="Запрошенная страница не найдена."
+  robots="noindex, follow"
+>
+  <section class="not-found section">
+    <div class="container not-found__inner">
+      <div class="not-found__code" aria-hidden="true">404</div>
+      <div>
+        <p class="eyebrow">Ошибка маршрута</p>
+        <h1>Страница не найдена</h1>
+        <p>Возможно, адрес изменился или в ссылке есть ошибка.</p>
+        <a class="button" href="/">Вернуться на главную</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

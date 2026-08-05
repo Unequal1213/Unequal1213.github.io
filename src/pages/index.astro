@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import EvidenceStrip from '../components/home/EvidenceStrip.astro';
+import Services from '../components/home/Services.astro';
+import FeaturedCases from '../components/home/FeaturedCases.astro';
+import Approach from '../components/home/Approach.astro';
+import Process from '../components/home/Process.astro';
+import Technologies from '../components/home/Technologies.astro';
+import About from '../components/home/About.astro';
+import Contact from '../components/home/Contact.astro';
+
+const featuredCases = (await getCollection('cases', ({ data }) => data.featured)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout>
+  <Hero />
+  <EvidenceStrip />
+  <Services />
+  <FeaturedCases cases={featuredCases} />
+  <Approach />
+  <Process />
+  <Technologies />
+  <About />
+  <Contact />
+</BaseLayout>

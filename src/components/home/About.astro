@@ -1,0 +1,28 @@
+---
+import SectionIntro from '../common/SectionIntro.astro';
+---
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <div class="about__monogram" aria-hidden="true" data-reveal>
+      <span>A</span><span>G</span>
+      <i></i>
+      <small>systems / interfaces / automation</small>
+    </div>
+    <div class="about__copy">
+      <SectionIntro id="about-title" eyebrow="Обо мне" title="Андрей Головин" />
+      <div class="about__text" data-reveal>
+        <p>
+          Меня зовут Андрей Головин. Я разрабатываю backend-сервисы, автоматизацию и AI-инструменты
+          для задач, где важны надёжность, прозрачность обработки и возможность развивать систему
+          дальше.
+        </p>
+        <p>
+          Работаю с Python, FastAPI, PostgreSQL, Docker, внешними API и LLM-провайдерами. В проектах
+          уделяю внимание не только основной функции, но и проверке входных данных, повторным
+          попыткам, журналированию, безопасности и удобству сопровождения.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

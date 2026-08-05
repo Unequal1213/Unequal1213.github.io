@@ -1,0 +1,83 @@
+---
+import { siteConfig } from '../../config/site';
+
+const navigation = [
+  { label: 'Кейсы', href: '/#cases' },
+  { label: 'Услуги', href: '/#services' },
+  { label: 'Подход', href: '/#approach' },
+  { label: 'Обо мне', href: '/#about' },
+  { label: 'Контакты', href: '/#contacts' },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="site-header__inner container">
+    <a class="brand" href="/" aria-label="Andy Golovin — главная">
+      <span class="brand__mark" aria-hidden="true">AG</span>
+      <span class="brand__name">{siteConfig.name}</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      aria-label="Открыть меню"
+      data-menu-toggle
+    >
+      <span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primary-navigation" aria-label="Основная навигация" data-menu>
+      <ul>
+        {
+          navigation.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="button button--compact primary-nav__cta" href="/#contacts">Обсудить проект</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  const closeMenu = (returnFocus = false) => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Открыть меню');
+    menu.removeAttribute('data-open');
+    if (returnFocus) toggle.focus();
+  };
+
+  toggle?.addEventListener('click', () => {
+    if (!menu) return;
+    const willOpen = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(willOpen));
+    toggle.setAttribute('aria-label', willOpen ? 'Закрыть меню' : 'Открыть меню');
+    menu.toggleAttribute('data-open', willOpen);
+  });
+
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeMenu()));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      closeMenu(true);
+    }
+  });
+
+  const updateHeader = () => header?.toggleAttribute('data-scrolled', window.scrollY > 24);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  const desktopQuery = window.matchMedia('(min-width: 960px)');
+  desktopQuery.addEventListener('change', (event) => {
+    if (event.matches) closeMenu();
+  });
+</script>

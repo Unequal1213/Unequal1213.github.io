@@ -1,0 +1,34 @@
+---
+import SectionIntro from '../common/SectionIntro.astro';
+import { technologyGroups } from '../../data/technologies';
+---
+
+<section class="section technologies" aria-labelledby="technologies-title">
+  <div class="container">
+    <SectionIntro
+      id="technologies-title"
+      eyebrow="Технологии"
+      title="Практичный стек для сервисов и интеграций"
+      description="Инструменты сгруппированы по роли в системе — без стены логотипов и случайных технологий."
+    />
+    <div class="technologies__grid">
+      {
+        technologyGroups.map((group, index) => (
+          <article data-reveal>
+            <div>
+              <>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <h3>{group.name}</h3>
+              </>
+            </div>
+            <ul>
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,162 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArchitectureFlow from '../../components/common/ArchitectureFlow.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('cases');
+  return entries.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'cases'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const leadGallery = [
+  {
+    src: '/images/cases/lead-gateway/02-dashboard.png',
+    alt: 'Dashboard Lead Gateway со списком заданий и статусами обработки',
+    caption: 'Dashboard · состояние заданий',
+  },
+  {
+    src: '/images/cases/lead-gateway/05-job-progress.png',
+    alt: 'Экран прогресса задания Lead Gateway с результатами обработки записей',
+    caption: 'Прогресс · статус каждой записи',
+  },
+  {
+    src: '/images/cases/lead-gateway/06-attempt-audit.png',
+    alt: 'История попыток Lead Gateway с деталями аудита отправки',
+    caption: 'Попытки · audit trail',
+  },
+  {
+    src: '/images/cases/lead-gateway/07-architecture.png',
+    alt: 'Архитектура Lead Gateway от загрузки файла до контролируемой отправки',
+    caption: 'Архитектура · границы и поток данных',
+  },
+];
+---
+
+<BaseLayout title={data.title} description={data.summary}>
+  <article class:list={['case-page', `case-page--${data.theme}`]}>
+    <header class="case-hero section">
+      <div class="container">
+        <a class="case-back" href="/#cases"><span aria-hidden="true">←</span> Все кейсы</a>
+        <div class="case-hero__grid">
+          <div>
+            <p class="eyebrow">{data.eyebrow}</p>
+            <h1>{data.title}</h1>
+            <p class="case-hero__summary">{data.summary}</p>
+            <div class="case-hero__actions">
+              <a class="button" href={data.repositoryUrl} rel="external"
+                >Открыть GitHub <span aria-hidden="true">↗</span></a
+              >
+              <span>{data.year} · {data.status}</span>
+            </div>
+          </div>
+          <div class="case-hero__evidence" aria-label="Подтверждения">
+            <p>Evidence</p>
+            <ul>{data.evidence.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="case-overview section" aria-label="Обзор кейса">
+      <div class="container case-overview__grid">
+        <div data-reveal><span>01 · Проблема</span><p>{data.problem}</p></div>
+        <div data-reveal><span>02 · Решение</span><p>{data.solution}</p></div>
+        <div data-reveal><span>03 · Результат</span><p>{data.result}</p></div>
+      </div>
+    </section>
+
+    <section class="case-system section" aria-labelledby="system-title">
+      <div class="container">
+        <div class="case-system__heading" data-reveal>
+          <p class="eyebrow">Система</p>
+          <h2 id="system-title">Как устроен рабочий поток</h2>
+        </div>
+        {
+          data.theme === 'gateway' ? (
+            <figure class="case-image case-image--wide" data-reveal>
+              <img
+                src="/images/cases/lead-gateway/01-cover.png"
+                alt="Обзор Lead Gateway: загрузка таблицы, очередь и интерфейс контроля"
+                width="1600"
+                height="1200"
+              />
+            </figure>
+          ) : (
+            <div class="case-ai-flow" data-reveal>
+              <ArchitectureFlow variant="copilot" />
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    <section class="case-content section">
+      <div class="container case-content__grid">
+        <aside data-reveal>
+          <p class="eyebrow">Возможности</p>
+          <ul class="capability-list">{data.capabilities.map((item) => <li>{item}</li>)}</ul>
+          <div class="tag-list">{data.technologies.map((item) => <span>{item}</span>)}</div>
+        </aside>
+        <div class="prose" data-reveal><Content /></div>
+      </div>
+    </section>
+
+    {
+      data.theme === 'gateway' && (
+        <section class="case-gallery section" aria-labelledby="gallery-title">
+          <div class="container">
+            <div class="case-system__heading" data-reveal>
+              <p class="eyebrow">Интерфейс</p>
+              <h2 id="gallery-title">Статус, прогресс и аудит</h2>
+            </div>
+            <div class="case-gallery__grid">
+              {leadGallery.map((image) => (
+                <figure data-reveal>
+                  <img src={image.src} alt={image.alt} width="1600" height="1200" loading="lazy" />
+                  <figcaption>{image.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      data.confidentialityNote && (
+        <section class="case-note" aria-label="Примечание о данных">
+          <div class="container">
+            <>
+              <span>Data note</span>
+              <p>{data.confidentialityNote}</p>
+            </>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="case-next section">
+      <div class="container case-next__inner" data-reveal>
+        <div>
+          <p class="eyebrow">Следующий кейс</p><h2>
+            {data.theme === 'gateway' ? 'AI Support Copilot' : 'Lead Gateway Platform'}
+          </h2>
+        </div>
+        <a
+          class="button button--secondary"
+          href={data.theme === 'gateway'
+            ? '/cases/ai-support-copilot/'
+            : '/cases/lead-gateway-platform/'}>Открыть кейс <span aria-hidden="true">→</span></a
+        >
+      </div>
+    </section>
+  </article>
+</BaseLayout>
