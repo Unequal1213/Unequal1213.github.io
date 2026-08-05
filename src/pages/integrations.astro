@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+import {
+  getIntegrationsByCategory,
+  integrationAccessLabels,
+  integrationCategories,
+} from '../data/integrations';
+
+const integrationScenarios = [
+  {
+    number: '01',
+    title: 'Единый поток заказов',
+    description:
+      'Передача заказов из маркетплейсов и платёжных сервисов в учётный или операционный контур.',
+  },
+  {
+    number: '02',
+    title: 'Синхронизация данных',
+    description:
+      'Обмен товарами, остатками, контактами и статусами между платформами и внутренними системами.',
+  },
+  {
+    number: '03',
+    title: 'События и уведомления',
+    description:
+      'Обработка вебхуков, постановка задач и доставка уведомлений в нужный рабочий канал.',
+  },
+  {
+    number: '04',
+    title: 'Аналитика и AI',
+    description:
+      'Подготовка данных для отчётов, классификации, поиска по документам и AI-ассистентов.',
+  },
+] as const;
+
+const integrationProcess = [
+  {
+    number: '01',
+    title: 'Проверка задачи и доступов',
+    description: 'Фиксируем бизнес-сценарий, аккаунты, OAuth, токены и ответственных.',
+  },
+  {
+    number: '02',
+    title: 'Изучение API и ограничений',
+    description: 'Проверяем методы, тариф, rate limits, вебхуки и правила работы с данными.',
+  },
+  {
+    number: '03',
+    title: 'Проектирование потока данных',
+    description: 'Определяем источники, получателей, статусы и границы ответственности систем.',
+  },
+  {
+    number: '04',
+    title: 'Реализация и тестовый контур',
+    description:
+      'Разрабатываю интеграцию, retries и idempotency, затем проверяю её на тестовых данных.',
+  },
+  {
+    number: '05',
+    title: 'Контролируемый запуск',
+    description: 'Запускаем поток поэтапно, с audit событий и возможностью безопасного повтора.',
+  },
+  {
+    number: '06',
+    title: 'Мониторинг и поддержка',
+    description: 'Отслеживаем ошибки, сроки токенов и изменения API после запуска.',
+  },
+] as const;
+
+const description =
+  'Разработка интеграций с CRM, маркетплейсами, платежными сервисами, мессенджерами, ЭДО и российскими AI-платформами.';
+---
+
+<BaseLayout title="Интеграции с российскими сервисами" description={description}>
+  <section class="integrations-hero" aria-labelledby="integrations-page-title">
+    <div class="container integrations-hero__grid">
+      <div data-reveal>
+        <p class="eyebrow">Каталог интеграций</p>
+        <h1 id="integrations-page-title">Интеграции с российскими сервисами</h1>
+      </div>
+      <div class="integrations-hero__copy" data-reveal>
+        <p>
+          Связываю внешние платформы с CRM, внутренними сервисами, складами, кабинетами сотрудников
+          и аналитикой. Реализация начинается с проверки документации, доступов, лимитов и
+          бизнес-правил конкретного API.
+        </p>
+        <p class="integrations-hero__note">
+          Каталог описывает технические возможности. Подтверждённые публичные проекты вынесены в
+          раздел кейсов.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section integrations-catalog" aria-labelledby="integrations-catalog-title">
+    <div class="container">
+      <div class="integrations-catalog__heading" data-reveal>
+        <p class="eyebrow">21 платформа · 6 направлений</p>
+        <h2 id="integrations-catalog-title">Каталог по задачам бизнеса</h2>
+        <p>
+          Конкретные возможности зависят от тарифа, доступов и API платформы. Состав интеграции
+          уточняется после проверки аккаунта и документации.
+        </p>
+      </div>
+
+      <div class="integration-groups">
+        {
+          integrationCategories.map((category, categoryIndex) => {
+            const platforms = getIntegrationsByCategory(category.id);
+
+            return (
+              <section
+                class="integration-group"
+                id={category.id}
+                aria-labelledby={`${category.id}-title`}
+              >
+                <div class="integration-group__intro" data-reveal>
+                  <span aria-hidden="true">{String(categoryIndex + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3 id={`${category.id}-title`}>{category.name}</h3>
+                    <p>{category.description}</p>
+                  </div>
+                </div>
+
+                <ul class="platform-grid" aria-label={`Платформы категории «${category.name}»`}>
+                  {platforms.map((platform) => (
+                    <li>
+                      <article class="platform-card" data-reveal>
+                        <header class="platform-card__header">
+                          <div>
+                            <p class="platform-card__category">{category.name}</p>
+                            <h4>{platform.name}</h4>
+                            {platform.subtitle && (
+                              <p class="platform-card__subtitle">{platform.subtitle}</p>
+                            )}
+                          </div>
+                          <span class="platform-card__access">
+                            {integrationAccessLabels[platform.accessLevel]}
+                          </span>
+                        </header>
+                        <p class="platform-card__summary">{platform.summary}</p>
+                        <ul
+                          class="platform-card__capabilities"
+                          aria-label={`Сценарии для ${platform.name}`}
+                        >
+                          {platform.capabilities.map((capability) => (
+                            <li>{capability}</li>
+                          ))}
+                        </ul>
+                        {(platform.accessNote || platform.scopeNote) && (
+                          <footer class="platform-card__notes">
+                            {platform.accessNote && (
+                              <p>
+                                <strong>Доступ:</strong> {platform.accessNote}
+                              </p>
+                            )}
+                            {platform.scopeNote && (
+                              <p>
+                                <strong>Граница работ:</strong> {platform.scopeNote}
+                              </p>
+                            )}
+                          </footer>
+                        )}
+                      </article>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section integration-scenarios" aria-labelledby="integration-scenarios-title">
+    <div class="container integration-scenarios__layout">
+      <div class="integration-scenarios__intro" data-reveal>
+        <p class="eyebrow">Прикладные сценарии</p>
+        <h2 id="integration-scenarios-title">Что можно связать в одном процессе</h2>
+        <p>
+          Разрабатываю интеграции вокруг потока данных и действий сотрудников, а не вокруг
+          формального подключения API.
+        </p>
+      </div>
+      <ol class="integration-scenarios__list">
+        {
+          integrationScenarios.map((scenario) => (
+            <li data-reveal>
+              <span>{scenario.number}</span>
+              <div>
+                <h3>{scenario.title}</h3>
+                <p>{scenario.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="integration-access" aria-labelledby="integration-access-title">
+    <div class="container integration-access__grid">
+      <div data-reveal>
+        <p class="eyebrow">До начала разработки</p>
+        <h2 id="integration-access-title">Ограничения доступа — часть архитектуры</h2>
+      </div>
+      <div class="integration-access__copy" data-reveal>
+        <p>
+          Часть методов может быть доступна только на определённом тарифе, для конкретного типа
+          аккаунта или после верификации. Перед оценкой проверяю документацию, права токена, лимиты
+          запросов, требования к подписи и тестовый контур.
+        </p>
+        <p>
+          Секреты хранятся вне исходного кода с разграничением доступа. Для сбоев предусматриваются
+          retries, idempotency, журналирование и audit критичных операций.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section integration-process" aria-labelledby="integration-process-title">
+    <div class="container">
+      <div class="integration-process__heading" data-reveal>
+        <p class="eyebrow">Процесс интеграции</p>
+        <h2 id="integration-process-title">От проверки API до наблюдаемого запуска</h2>
+      </div>
+      <ol class="integration-process__steps">
+        {
+          integrationProcess.map((step) => (
+            <li data-reveal>
+              <span>{step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section integrations-cta" id="contacts" aria-labelledby="integrations-cta-title">
+    <div class="container">
+      <div class="integrations-cta__panel" data-reveal>
+        <div>
+          <p class="eyebrow">Следующий шаг</p>
+          <h2 id="integrations-cta-title">Обсудим систему и доступы до оценки разработки</h2>
+        </div>
+        <div>
+          <p>
+            Опишите платформы, направление обмена и ожидаемый результат. Я начну с проверки API и
+            предложу следующий технический шаг.
+          </p>
+          <a class="button button--light" href={siteConfig.contacts.github} rel="me external">
+            Открыть GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

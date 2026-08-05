@@ -1,0 +1,48 @@
+---
+import { getIntegrationsByCategory, integrationCategories } from '../../data/integrations';
+---
+
+<section
+  class="section home-integrations"
+  id="integrations"
+  aria-labelledby="home-integrations-title"
+>
+  <div class="container home-integrations__layout">
+    <div class="home-integrations__intro" data-reveal>
+      <p class="eyebrow">Российская экосистема</p>
+      <h2 id="home-integrations-title">Интеграции с платформами, которыми уже пользуется бизнес</h2>
+      <p>
+        Подключаю CRM, маркетплейсы, платежи, мессенджеры, ЭДО и AI-платформы к внутренним системам
+        бизнеса. Конкретный состав интеграции зависит от тарифа, доступов и возможностей API
+        выбранного сервиса.
+      </p>
+      <a class="text-link" href="/integrations/">
+        Смотреть все интеграции <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <ol class="home-integrations__categories">
+      {
+        integrationCategories.map((category, categoryIndex) => {
+          const platforms = getIntegrationsByCategory(category.id);
+
+          return (
+            <li class="integration-cluster" data-reveal>
+              <div class="integration-cluster__heading">
+                <span aria-hidden="true">{String(categoryIndex + 1).padStart(2, '0')}</span>
+                <h3>{category.shortName}</h3>
+              </div>
+              <ul aria-label={`Платформы: ${category.name}`}>
+                {platforms.map((platform) => (
+                  <li>
+                    <span class="platform-wordmark">{platform.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>
